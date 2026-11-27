@@ -242,22 +242,27 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(title: const Text('kGPS-Locator')),
       body: SafeArea(
-        child: Column(
-          children: [
-            const SizedBox(height: 12),
-            Compass(heading: heading),
-            const SizedBox(height: 8),
-            Text(
-              'Heading: ${heading.toStringAsFixed(1)}°',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-            _buildLocationInfo(),
-            const SizedBox(height: 12),
-            if (navegandoPara != null) _buildNavigationInfo(),
-            const SizedBox(height: 8),
-            Expanded(child: _buildWaypointList()),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              const SizedBox(height: 12),
+              Compass(heading: heading),
+              const SizedBox(height: 8),
+              Text(
+                'Heading: ${heading.toStringAsFixed(1)}°',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 12),
+              _buildLocationInfo(),
+              const SizedBox(height: 12),
+              if (navegandoPara != null) _buildNavigationInfo(),
+              const SizedBox(height: 8),
+              _buildWaypointList(),
+            ],
+          ),
         ),
       ),
       floatingActionButton: navegandoPara != null
@@ -349,6 +354,8 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildWaypointList() {
     return ListView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       itemCount: waypoints.length,
       itemBuilder: (context, index) {
         final waypoint = waypoints[index];

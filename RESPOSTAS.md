@@ -20,7 +20,7 @@ Métodos que retornam `Widget`:
 | `KGpsLocatorApp.build()` | Retorna `MaterialApp`, a raiz da aplicação, com título e página inicial. |
 | `_HomePageState.build()` | Retorna `Scaffold`, com `AppBar`, corpo, botão STOP condicional e botão inferior. `SafeArea` evita áreas do sistema; `Column` organiza na vertical; `Expanded` entrega o espaço restante à lista. |
 | `_buildLocationInfo()` | Retorna cartão com latitude, longitude e altitude. `Padding` cria espaço interno ou externo; `EdgeInsets.symmetric(horizontal: 16)` aplica 16 pontos à esquerda e à direita. |
-| `_buildNavigationInfo()` | Retorna cartão de navegação com o waypoint selecionado e campos ainda fictícios de azimute e distância. |
+| `_buildNavigationInfo()` | Retorna cartão de navegação com o waypoint selecionado e azimute e distância calculados a partir do GPS na etapa 5. |
 | `_buildWaypointList()` | Retorna `ListView.builder`, que monta cada item sob demanda. `Dismissible` reconhece o gesto de deslizar; `ListTile` mostra nome e coordenadas e recebe toque longo. |
 | `_infoRow()` | Retorna uma linha com rótulo e valor. `MainAxisAlignment.spaceBetween` os coloca em extremidades opostas. |
 | `Compass.build()` | Retorna `SizedBox` de 280 × 280 com `CustomPaint`, que chama `CompassPainter` para desenhar a bússola. |
@@ -30,3 +30,13 @@ Métodos que retornam `Widget`:
 ## Etapa 2 — tipos de heading
 
 `double heading = 0;` não aceita `null` e começa em zero. `double? heading;` aceita `null`, útil quando ainda não chegou uma leitura do sensor. O material escreve `Heading` com maiúscula no segundo exemplo; em Dart, esse seria outro identificador, pois a linguagem diferencia maiúsculas e minúsculas.
+
+## Etapa 5 - navegação real
+
+distanciaPara(latitudeAtual, longitudeAtual) usa Geolocator.distanceBetween para obter a distância em linha reta, em metros. Não calcula uma rota pelas ruas.
+
+earingPara(latitudeAtual, longitudeAtual) usa Geolocator.bearingBetween da posição atual até o waypoint. O resultado é normalizado com (bearing + 360) % 360: norte 0°, leste 90°, sul 180° e oeste 270°.
+
+ormatarDistancia exibe metros abaixo de 1000 m e quilômetros a partir de 1000 m. Os valores são recalculados quando o GPS atualiza o estado ou quando outro waypoint é selecionado. Sem posição, são exibidos traços.
+
+O azimute geográfico aponta para o destino; o heading indica a orientação do aparelho. A seta de navegação na bússola fica para a próxima aula, conforme a página 29.

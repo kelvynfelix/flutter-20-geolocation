@@ -135,7 +135,18 @@ class _HomePageState extends State<HomePage> {
   }
 
   void excluirWaypoint(Waypoint waypoint) {
-    debugPrint('Voce acionou o excluir Waypoint ${waypoint.nome}');
+    setState(() {
+      waypoints.remove(waypoint);
+      if (identical(navegandoPara, waypoint)) {
+        navegandoPara = null;
+      }
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Waypoint "${waypoint.nome}" excluído.'),
+        duration: const Duration(seconds: 2),
+      ),
+    );
   }
 
   Future<void> iniciarGPS() async {

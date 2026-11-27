@@ -1,3 +1,3 @@
 # kGPS-Locator
 
-Etapa 3: cadastro de waypoints com GPS e nome obrigatorio.
+Etapa 4: exclusao de waypoints e encerramento da navegacao do item excluido.

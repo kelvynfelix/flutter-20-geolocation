@@ -1,4 +1,4 @@
-# kGPS-Locator — Base da atividade
+# kGPS-Locator
 
 Atividade Flutter 20 do Prof. KGe, concluída até a etapa 5 do PDF de 29 páginas.
 

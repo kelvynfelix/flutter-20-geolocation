@@ -310,6 +310,15 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildNavigationInfo() {
+    final waypoint = navegandoPara!;
+    final lat = latitude;
+    final lon = longitude;
+    final distancia = lat == null || lon == null
+        ? null
+        : waypoint.distanciaPara(lat, lon);
+    final azimute = lat == null || lon == null
+        ? null
+        : waypoint.bearingPara(lat, lon);
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: Padding(
@@ -323,11 +332,19 @@ class _HomePageState extends State<HomePage> {
             const SizedBox(height: 4),
             Text(navegandoPara!.nome, style: const TextStyle(fontSize: 20)),
             const SizedBox(height: 4),
-            const Text('Azimute: --°    Distância: -- m'),
+            Text(
+              'Azimute: ${azimute?.toStringAsFixed(1) ?? '--'}°    '
+              'Distância: ${distancia == null ? '-- m' : formatarDistancia(distancia)}',
+            ),
           ],
         ),
       ),
     );
+  }
+
+  String formatarDistancia(double metros) {
+    if (metros < 1000) return '${metros.toStringAsFixed(1)} m';
+    return '${(metros / 1000).toStringAsFixed(2)} km';
   }
 
   Widget _buildWaypointList() {

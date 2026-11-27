@@ -1,3 +1,3 @@
 # kGPS-Locator
 
-Etapa 4: exclusao de waypoints e encerramento da navegacao do item excluido.
+Etapa 5: distancia real e azimute entre a posicao GPS e o waypoint.

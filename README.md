@@ -1,5 +1,3 @@
 # kGPS-Locator
 
-Base genérica da atividade Flutter 20, sem identificação de aluno.
-
-Etapa deste commit: Captura dos dados dos sensores e atualização de interface.
+Etapa 3: cadastro de waypoints com GPS e nome obrigatorio.
